@@ -114,7 +114,9 @@ object TerminalSolver: Feature("Renders solutions for Floor 7 terminals."), ICus
             if (! handler.enabled()) return@register
             if (event.key.equalsOneOf(KeyMappingHelper.getBoundKeyOf(mc.options.keyInventory).value, InputConstants.KEY_ESCAPE)) return@register
             event.isCanceled = true
-            if (event.key != KeyMappingHelper.getBoundKeyOf(mc.options.keyDrop).value) return@register
+            // TODO: remove this
+            ChatUtils.modMessage("DBG key=${event.key} on=${TerminalKeybinds.enabled} extra=${TerminalKeybinds.matches()}")
+            if (event.key != KeyMappingHelper.getBoundKeyOf(mc.options.keyDrop).value && ! TerminalKeybinds.matches()) return@register
             if (System.currentTimeMillis() - lastDropTime < 1000 / maxCps.value) return@register
             lastDropTime = System.currentTimeMillis()
 
