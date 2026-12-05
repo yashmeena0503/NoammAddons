@@ -191,7 +191,10 @@ class ClickGuiScreen: Screen(Component.literal("ClickGUI")) {
             return true
         }
 
-        if (searchHandler.mouseClicked(mx.toFloat(), my.toFloat(), mouseButtonEvent)) return true
+        if (searchHandler.mouseClicked(mx.toFloat(), my.toFloat(), mouseButtonEvent)) {
+            if (button == InputConstants.MOUSE_BUTTON_RIGHT) searchQuery = ""
+            return true
+        }
 
         categoryPanels.asReversed().find { it.isMouseOver(mx, my) }?.let { panel ->
             panel.mouseClicked(mx.toDouble(), my.toDouble(), button)

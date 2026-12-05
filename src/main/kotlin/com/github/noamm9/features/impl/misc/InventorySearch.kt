@@ -82,7 +82,13 @@ object InventorySearch: Feature("Lets you search in inventory and support math")
             val y = (Resolution.getMouseY() - searchHud.y) / searchHud.scale
             val mbe = MouseButtonEvent(0.0, 0.0, MouseButtonInfo(event.button, event.action))
 
-            if (searchHandler.mouseClicked(x, y, mbe)) event.isCanceled = true
+            if (searchHandler.mouseClicked(x, y, mbe)) {
+                if (event.button == InputConstants.MOUSE_BUTTON_RIGHT) {
+                    searchQuery = ""
+                    expressionResult = null
+                }
+                event.isCanceled = true
+            }
         }
 
         register<KeyboardEvent.CharTyped> {
